@@ -36,9 +36,9 @@ try {
   }
   $env:VIMRUNTIME=Join-Path $root 'vim92'
   $proof=Join-Path $root 'help-proof.txt'
-  & "$root\Start-Vim.cmd" -i NONE -n -es -c 'help rtlvim' -c "call writefile([expand('%:t'),string(line('$'))], '$($proof.Replace('\','/'))')" -c 'qa!'
+  & "$root\Start-Vim.cmd" -i NONE -n -es -c 'help rtlvim' -c "call writefile([expand('%:t'),string(line('$')),v:errmsg,getline('.')], '$($proof.Replace('\','/'))')" -c 'qa!'
   $help=Get-Content $proof
-  if($help[0] -ne 'rtlvim.txt' -or [int]$help[1] -lt 1000){throw 'Help failed'}
+  if($help[0] -ne 'rtlvim.txt' -or [int]$help[1] -lt 1000 -or $help[2] -or $help[3] -notmatch '^\*rtlvim\*'){throw 'Help failed'}
   Set-Content "$root\user-project.v" 'module preserve; endmodule'
   Add-Content "$root\_vimrc" '" customized'
   New-Item -ItemType Directory "$root\vim92-backup-test" | Out-Null
@@ -56,4 +56,5 @@ try {
   if($hasMenu){reg.exe import $backup}
   $e.Dispose()
 }
+
 

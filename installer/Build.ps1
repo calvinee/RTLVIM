@@ -35,9 +35,10 @@ try {
     $guide = Get-Content (Join-Path $doc 'RTLVIM-manual.md') -Raw -Encoding utf8
     [IO.File]::WriteAllText((Join-Path $doc 'rtlvim.txt'), "*rtlvim.txt*  RTLVIM 使用与定制手册`n`n*rtlvim*  完整使用说明`n`n"+$guide,[Text.UTF8Encoding]::new($false))
     $tagPath = Join-Path $doc 'tags'
-    Add-Content -LiteralPath $tagPath -Value "rtlvim`trtlvim.txt`t/^\\*rtlvim\\*/"
+    Add-Content -LiteralPath $tagPath -Value "rtlvim`trtlvim.txt`t3"
+    [IO.File]::AppendAllText((Join-Path $payload 'vim92/user/vimrc'), "`n" + 'let g:help_example_languages = {"vim": "vim"}' + "`n")
     $pluginDir = Join-Path $payload 'vim92\user\plugin'
-    Set-Content (Join-Path $pluginDir 'rtlvim-help.vim') "amenu Help.RTLVIM\\ User\\ Manual :help rtlvim<CR>" -Encoding ascii
+    Set-Content (Join-Path $pluginDir 'rtlvim-help.vim') "amenu Help.RTLVIM\ User\ Manual :help rtlvim<CR>" -Encoding ascii
     $uninstall = Join-Path $payload 'Uninstall-RTLVIM.exe'
     & $compiler /nologo /target:winexe /platform:x64 "/out:$uninstall" /r:System.Windows.Forms.dll (Join-Path $PSScriptRoot 'Uninstall.cs')
     if ($LASTEXITCODE) { throw 'Uninstaller compilation failed' }
@@ -62,6 +63,10 @@ try {
 } finally {
     if ((Resolve-Path -LiteralPath $build).Path -eq $build) { Remove-Item -LiteralPath $build -Recurse -Force }
 }
+
+
+
+
 
 
 
